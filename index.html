@@ -4,32 +4,32 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>DAP ORDER</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800;900&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<script>/* FIX 4 - TEMA LANGSUNG DI-LOAD SEBELUM WEB KEBUKA, BIAR GAK BALIK KE KUNING */try{var _t=localStorage.getItem('main')||localStorage.getItem('dap_theme');if(_t){document.documentElement.style.setProperty('--main',_t)}}catch(e){}</script>
 <style>
 :root{--main:#FFDE59;--bg:#F2EFFF}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter;background:var(--bg);background-image:linear-gradient(#0000000e 1px,transparent 1px),linear-gradient(90deg,#0000000e 1px,transparent 1px);background-size:26px 26px;padding-bottom:88px;-webkit-overflow-scrolling:touch;transition:background .5s ease}
-/* === SMOOTH SCROLL HIDUP === */
+body{margin:0;font-family:Inter;background:var(--bg);background-image:linear-gradient(#0000000e 1px,transparent 1px),linear-gradient(90deg,#0000000e 1px,transparent 1px);background-size:26px 26px;padding-bottom:88px;-webkit-overflow-scrolling:touch;transition:background .5s ease;overflow-x:hidden}
+/* === FIX 1 - GAK NGANGKAT LAGI: HAPUS translateY === */
 html{scroll-behavior:smooth}
-body{scroll-behavior:smooth}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#000;border-radius:99px;border:2px solid var(--bg)}
 .header{position:sticky;top:0;z-index:90;height:64px;background:var(--main);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 12px;transition:background .5s ease}
 .btn-dap{border:3.5px solid #000;background:#fff;border-radius:18px;padding:10px 16px;display:flex;gap:8px;align-items:center;font-family:'Bricolage Grotesque';font-weight:900;font-size:14px;box-shadow:4px 4px 0 #000;cursor:pointer;position:relative;overflow:hidden}
 .btn-theme{border:3.5px solid #000;background:#fff;width:68px;height:44px;border-radius:18px;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #000;cursor:pointer;position:relative;overflow:hidden}
-/* === EFEK KLIK PREMIUM DAPET BANGET === */
 button,.btn-dap,.btn-theme,.btn-jelajah,.info-card,.menu-item,.btn-contact,.p-card,.theme-pill{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease, filter .18s ease, background .5s ease!important;will-change:transform}
 button:active,.btn-dap:active,.btn-theme:active,.btn-jelajah:active,.info-card:active,.menu-item:active,.btn-contact:active,.p-card:active{transform:scale(.93) translateY(3px)!important;box-shadow:1px 1px 0 #000!important;filter:brightness(1.08)}
 .ripple{position:absolute;border-radius:50%;background:rgba(0,0,0,.18);transform:scale(0);animation:rippleAnim .6s ease-out forwards;pointer-events:none;z-index:5}
 @keyframes rippleAnim{to{transform:scale(4);opacity:0}}
-/* === MUNCUL SATU-SATU SEMUA HALAMAN === */
-@keyframes dapStagger{0%{opacity:0;transform:scale(1.1) translateY(18px);filter:blur(8px) brightness(1.4)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) brightness(1)}}
+/* FIX 1 - STAGGER TANPA NAIK-TURUN, CUMA NGEMBANG DIKIT */
+@keyframes dapStagger{0%{opacity:0;transform:scale(1.03);filter:blur(6px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
 .page{display:none}.page.active{display:block}
-.page.active > *,.page.active .grid > *,.page.active .card,.page.active .info-card{animation:dapStagger .65s cubic-bezier(.34,1.56,.64,1) both}
+.page.active > *,.page.active .grid > *,.page.active .card,.page.active .info-card{animation:dapStagger .55s cubic-bezier(.34,1.56,.64,1) both}
 .page.active > *:nth-child(1){animation-delay:.02s}.page.active > *:nth-child(2){animation-delay:.1s}.page.active > *:nth-child(3){animation-delay:.18s}.page.active > *:nth-child(4){animation-delay:.26s}.page.active > *:nth-child(5){animation-delay:.34s}.page.active > *:nth-child(6){animation-delay:.42s}.page.active > *:nth-child(7){animation-delay:.5s}.page.active > *:nth-child(8){animation-delay:.58s}
-.scroll-reveal{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .6s ease, transform .6s cubic-bezier(.34,1.56,.64,1)}
-.scroll-reveal.in-view{opacity:1;transform:translateY(0) scale(1)}
+.scroll-reveal{opacity:0;transition:opacity .6s ease}
+.scroll-reveal.in-view{opacity:1}
 .tag{display:inline-block;background:var(--main);border:3px solid #000;border-radius:8px;padding:6px 12px;font-family:'Bricolage Grotesque';font-weight:900;transform:rotate(-2deg);box-shadow:3px 3px 0 #000;font-size:13px;transition:background .5s ease}
 .title{font-family:'Bricolage Grotesque';font-weight:900;line-height:.9;font-size:44px;margin-top:12px}
-.title .box{background:#fff;border:3.5px solid #000;display:inline-block;padding:2px 12px;transform:rotate(-2deg);box-shadow:5px 5px 0 #000;color:#D97A00}
+/* FIX 3 - PRODUCT DIKUNCI MATI, GAK IKUT GANTI WARNA TEMA */
+.title .box{background:#FFFFFF!important;background-color:#FFFFFF!important;border:3.5px solid #000;display:inline-block;padding:2px 12px;transform:rotate(-2deg);box-shadow:5px 5px 0 #000;color:#D97A00!important}
 .btn-jelajah{margin-top:16px;background:#000;color:#fff;border-radius:999px;padding:16px 22px;display:inline-flex;gap:10px;align-items:center;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 #000;border:3px solid #000}
 .info-card{border:3.5px solid #000;border-radius:18px;padding:14px 16px;background:#fff;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:5px 5px 0 #000;margin-bottom:12px;cursor:pointer;color:#000}
 .grid{padding:14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -57,14 +57,15 @@ button:active,.btn-dap:active,.btn-theme:active,.btn-jelajah:active,.info-card:a
 .nav button.on{background:var(--main)}
 #menuBg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;opacity:0;pointer-events:none;transition:opacity .45s ease}
 #menuBg.show{opacity:1;pointer-events:auto}
-#menuDrawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:360px;background:#fff;border-right:4px solid #000;z-index:201;transform:translateX(-105%);transition:transform .6s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column}
+/* FIX 2 - DRAWER BISA DI-SCROLL, DASHBOARD GAK KETUTUP LAGI */
+#menuDrawer{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:360px;background:#fff;border-right:4px solid #000;z-index:201;transform:translateX(-105%);transition:transform .6s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:20px}
 #menuDrawer.show{transform:translateX(0)}
-.menu-top{height:72px;background:var(--main);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 14px;transition:background .5s ease}
+.menu-top{height:72px;min-height:72px;background:var(--main);border-bottom:4px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 14px;transition:background .5s ease;position:sticky;top:0;z-index:2}
 .menu-item{border:3.5px solid #000;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:900;box-shadow:4px 4px 0 #000;margin:10px 12px 0;cursor:pointer;background:#fff}
 #pageTrans{position:fixed;inset:0;background:#fff;z-index:9999;opacity:0;pointer-events:none;transition:opacity .45s ease}
 #pageTrans.on{opacity:1}
 *{ -webkit-tap-highlight-color:transparent }
-@keyframes revealPop{0%{opacity:0;transform:scale(.92) translateY(15px);filter:blur(8px) brightness(1.5)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) brightness(1)}}
+@keyframes revealPop{0%{opacity:0;transform:scale(.97);filter:blur(6px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
 #splash{position:fixed;inset:0;background:var(--bg);background-image:linear-gradient(#0000000e 1px,transparent 1px),linear-gradient(90deg,#0000000e 1px,transparent 1px);background-size:26px 26px;z-index:99999;display:flex;align-items:flex-start;justify-content:center;padding:22px 14px;transition:opacity .6s ease, visibility .6s}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 #splash .box{background:#FFFEF2;border:4px solid #000;border-radius:22px;padding:22px 16px;text-align:center;box-shadow:7px 7px 0 #000;width:100%;max-width:420px;animation:revealPop .6s cubic-bezier(.34,1.56,.64,1) both}
@@ -107,7 +108,6 @@ input{width:100%;border:3px solid #000;border-radius:14px;padding:14px;font-size
 .dap-modal h3{font-family:'Bricolage Grotesque';font-weight:900;font-size:22px;margin:0}
 .dap-modal p{color:#444;font-size:14px;line-height:1.5}
 .dap-btn{width:100%;padding:13px;border:2px solid #000;border-radius:14px;font-weight:900;font-family:'Bricolage Grotesque';cursor:pointer;box-shadow:3px 3px 0 #000}
-/* === POPUP PILIH WARNA TEMA - KECIL, KANAN ATAS, 3D COMIC NGEMBANG === */
 #themeBg{position:fixed;inset:0;z-index:500;opacity:0;pointer-events:none;transition:opacity .3s ease}
 #themeBg.show{opacity:1;pointer-events:auto}
 #themePop{position:fixed;top:72px;right:10px;z-index:501;width:220px;background:#fff;border:3.5px solid #000;border-radius:18px;box-shadow:6px 6px 0 #000;padding:12px;transform-origin:top right;transform:scale(.5) translateY(-10px) rotate(2deg);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s ease}
@@ -308,17 +308,16 @@ input{width:100%;border:3px solid #000;border-radius:14px;padding:14px;font-size
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><button class="btn-tele" onclick="goTelegram()">TELEGRAM</button><button class="btn-wa" onclick="goWhatsapp()">WHATSAPP</button></div>
 </div></div>
 <script>
-let curMain=localStorage.getItem('main'); if(curMain){document.documentElement.style.setProperty('--main',curMain)}
+let curMain=localStorage.getItem('main')||localStorage.getItem('dap_theme'); if(curMain){document.documentElement.style.setProperty('--main',curMain)}
 function openMenu(){document.getElementById('menuDrawer').classList.add('show');document.getElementById('menuBg').classList.add('show')}
 function closeMenu(){document.getElementById('menuDrawer').classList.remove('show');document.getElementById('menuBg').classList.remove('show')}
 function toggleThemePop(e){if(e) e.stopPropagation();let p=document.getElementById('themePop'),b=document.getElementById('themeBg');let open=p.classList.contains('show');if(open){p.classList.remove('show');b.classList.remove('show')}else{p.classList.add('show');b.classList.add('show');syncThemeUI()}}
 function closeThemePop(){document.getElementById('themePop').classList.remove('show');document.getElementById('themeBg').classList.remove('show')}
-function pickTheme(color,name,el){document.documentElement.style.setProperty('--main',color);localStorage.setItem('main',color);localStorage.setItem('main_name',name);document.querySelectorAll('.theme-pill').forEach(btn=>{btn.classList.remove('active');btn.querySelector('.aktif').style.display='none'});if(el){el.classList.add('active');el.querySelector('.aktif').style.display='inline-block'}setTimeout(closeThemePop,180)}
+/* FIX 4 - SIMPAN DI 2 KEY BIAR GAK KE-RESET */
+function pickTheme(color,name,el){document.documentElement.style.setProperty('--main',color);try{localStorage.setItem('main',color);localStorage.setItem('dap_theme',color);localStorage.setItem('main_name',name)}catch(e){}document.querySelectorAll('.theme-pill').forEach(btn=>{btn.classList.remove('active');btn.querySelector('.aktif').style.display='none'});if(el){el.classList.add('active');el.querySelector('.aktif').style.display='inline-block'}setTimeout(closeThemePop,180)}
 function syncThemeUI(){let cur=getComputedStyle(document.documentElement).getPropertyValue('--main').trim();document.querySelectorAll('.theme-pill').forEach(btn=>{let c=btn.dataset.color;let is=(c.toLowerCase()===cur.toLowerCase());btn.classList.toggle('active',is);btn.querySelector('.aktif').style.display=is?'inline-block':'none'})}
 document.addEventListener('click',function(e){let p=document.getElementById('themePop');if(p.classList.contains('show') && !p.contains(e.target)){closeThemePop()}});
-// === EFEK KLIK RIPPLE PREMIUM ===
 document.addEventListener('pointerdown',function(e){let t=e.target.closest('button,.btn-dap,.btn-theme,.btn-jelajah,.info-card,.menu-item,.p-card');if(!t) return;let r=t.getBoundingClientRect();let s=Math.max(r.width,r.height);let rip=document.createElement('span');rip.className='ripple';rip.style.width=rip.style.height=s+'px';rip.style.left=(e.clientX-r.left-s/2)+'px';rip.style.top=(e.clientY-r.top-s/2)+'px';t.appendChild(rip);setTimeout(()=>rip.remove(),650);if(navigator.vibrate) navigator.vibrate(8)});
-// === STAGGER SEMUA HALAMAN - SATU-SATU NGEMBANG ===
 function applyStagger(pageEl){if(!pageEl) return;let els=[];pageEl.querySelectorAll(':scope > *').forEach(c=>els.push(c));pageEl.querySelectorAll('.grid .p-card, .card, .info-card').forEach(c=>{if(!els.includes(c)) els.push(c)});els.forEach((el,i)=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.animationDelay=(i*0.08)+'s'})}
 function initScrollReveal(){let io=new IntersectionObserver((es)=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in-view');io.unobserve(en.target)}})},{threshold:.12});document.querySelectorAll('.card,.p-card,.info-card').forEach(el=>{el.classList.add('scroll-reveal');io.observe(el)})}
 let navLock=false;
