@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>DAP ORDER</title>
+<title>dapOrderKatalog</title>
 <script>
 try{
   localStorage.removeItem('main');
@@ -163,7 +163,7 @@ input{width:100%;border:3px solid #000;padding:13px;font-size:15px;outline:none;
 <div id="tabOrderBox"><div class="pix" style="font-size:13px;margin:8px 0">Pilih produk</div><div class="prod-pick" id="prodPick"></div>
 <div id="prodDesc" style="font-size:14px;margin-bottom:12px"></div>
 <div class="pix" style="font-size:13px;margin:8px 0 12px">Pilih akses</div><div class="akses-grid" id="aksesGrid"></div>
-<div class="uprole">♥ Mau up paket? PV admin <a href="https://t.me/Dappak_Reals1" target="_blank"><b>@Dappak_Reals1</b></a></div></div>
+<div class="uprole">♥ Mau up apk? PV admin <a href="https://t.me/Dappak_Reals1" target="_blank"><b>@Dappak_Reals1</b></a></div></div>
 <div id="tabInfoBox" style="display:none"><div class="card" style="margin-top:0"><h3>Info Produk</h3><p id="infoDesc"></p><p>Garansi sesuai masa aktif. Proses setelah pembayaran diverifikasi admin.</p><button class="btn" onclick="goPage('tutorial')">Tutorial Membeli</button></div></div>
 </div>
 
@@ -322,8 +322,8 @@ w.querySelector('.dap-select-btn').onclick=e=>{e.stopPropagation();document.quer
 le.querySelectorAll('.dap-opt').forEach(o=>o.onclick=()=>{le.querySelectorAll('.dap-opt').forEach(x=>x.classList.remove('active'));o.classList.add('active');btn.innerText=o.dataset.v;w.dataset.value=o.dataset.v;w.classList.remove('open')})}
 document.addEventListener('click',()=>document.querySelectorAll('.dap-select-wrap.open').forEach(w=>w.classList.remove('open')));
 function refreshDeleteList(){buatDapSelect('delProductWrap',[...new Set([...products.map(p=>p.id),...list.map(x=>x.name)])])}
-buatDapSelect('newRoleWrap',['Member','VIP','Reseller','Admin','Partner','Permanen']);
-buatDapSelect('delRoleWrap',['Member','VIP','Reseller','Admin','Partner','Permanen']);
+buatDapSelect('newRoleWrap',['FULL UPDATE','VIP','Reseller','Admin','Partner','TK','Moderator','Owner']);
+buatDapSelect('delRoleWrap',['FULL UPDATE','VIP','Reseller','Admin','Partner','TK','Moderator','Owner']);
 refreshDeleteList();renderAdmin();
 document.documentElement.style.setProperty('--main','#FF5A5A');
 syncThemeUI();
